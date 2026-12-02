@@ -1,0 +1,23 @@
+[
+  {
+    "username": "yaroslavagd",
+    "full_name": "Yaroslava",
+    "bio": "Frontend | Game Developer",
+    "logo_img": "frontront-end-contributor.png",
+    "contributions": "Catalog, Game details, Games data, UI kit",
+    "linkedin_link": "https://www.linkedin.com/in/yaroslava-hryzadubova-7725a4147/",
+    "github_link": "https://github.com/yaroslavagd",
+    "order": 1
+  },
+  {
+    "username": "htochko",
+    "full_name": "Helen",
+    "bio": "Fullstack Developer",
+    "logo_img": "full-stack-contributor.png",
+    "contributions": "SPA router, Firebase, Auth & profile, Cart",
+    "linkedin_link": "https://www.linkedin.com/in/htochko-webdev/",
+    "github_link": "https://github.com/htochko",
+    "discord_link": "https://discord.com/users/1052706421684322356",
+    "order": 2
+  }
+]

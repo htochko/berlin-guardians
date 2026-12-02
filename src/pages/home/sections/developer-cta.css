@@ -1,0 +1,73 @@
+/* src/pages/home/sections/developer-cta.css */
+.developer-cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card);
+  padding: var(--space-card);
+  background-color: var(--surface);
+  border: var(--border-width) solid var(--outline-variant);
+  border-radius: var(--corner-large);
+  box-shadow: var(--level-1);
+}
+
+.developer-cta__picture {
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--corner-small);
+  background: var(--surface-low);
+  aspect-ratio: var(--card-media-ratio);
+}
+
+.developer-cta__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.developer-cta__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-card-gap);
+  min-width: 0;
+}
+
+.developer-cta__title {
+  font-size: var(--headline-small);
+}
+
+.developer-cta__description {
+  max-width: calc(var(--size-8) * 8);
+  font-size: var(--body-small);
+  color: var(--on-bg-low);
+}
+
+.developer-cta .btn {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (min-width: 37.5em) {
+  .developer-cta {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--size-3);
+  }
+
+  .developer-cta__picture {
+    width: calc(var(--size-8) * 3);
+  }
+
+  .developer-cta .btn {
+    width: auto;
+    flex: none;
+  }
+}
+
+@media (min-width: 60em) {
+  .developer-cta {
+    gap: var(--size-4);
+    padding: var(--size-4);
+  }
+}

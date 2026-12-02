@@ -1,0 +1,155 @@
+/* src/components/ui/welcome-dialog/welcome-dialog.css */
+dialog.modal-dialog:has(.welcome-dialog) {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+  padding: 0;
+  overflow: hidden;
+}
+
+dialog.modal-dialog:has(.welcome-dialog) .modal__content,
+dialog.modal-dialog:has(.welcome-dialog) > div:last-child {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.welcome-dialog {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 90dvh;
+  overflow: hidden;
+}
+
+.welcome-dialog__scroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--size-2);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Edge-to-edge top artwork right under the dialog header/close button */
+.welcome-dialog__picture {
+  flex: 0 0 auto;
+  width: 100%;
+  max-height: 40dvh;
+  aspect-ratio: var(--card-media-ratio);
+  background: var(--surface-low);
+  overflow: hidden;
+}
+
+.welcome-dialog__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.welcome-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2);
+  padding-inline: var(--space-card);
+  padding-bottom: var(--size-2);
+}
+
+.welcome-dialog__issued-line {
+  margin: 0;
+  font-size: var(--headline-small);
+  font-weight: var(--weight-bold);
+  color: var(--on-bg);
+}
+
+.welcome-dialog__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2);
+  padding: var(--size-2);
+  background-color: var(--surface-low);
+  border: var(--border-width) solid var(--outline-variant);
+  border-radius: var(--corner-small);
+}
+
+.welcome-dialog__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2);
+}
+
+.welcome-dialog__label {
+  color: var(--on-bg-low);
+  font-size: var(--body-small);
+}
+
+.welcome-dialog__value {
+  color: var(--on-bg);
+}
+
+.welcome-dialog__token {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1);
+}
+
+.welcome-dialog__code {
+  display: block;
+  padding: var(--size-1) var(--size-2);
+  background-color: var(--surface);
+  border: var(--border-width) solid var(--outline-variant);
+  border-radius: var(--corner-small);
+  font-size: var(--label-medium);
+  word-break: break-all;
+  color: var(--primary);
+}
+
+/* Always pinned at the bottom outside .welcome-dialog__scroll */
+.welcome-dialog__actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-2);
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: var(--space-card);
+  padding-block: var(--size-2) var(--space-card);
+  border-top: var(--border-width) solid var(--outline-variant);
+  background-color: var(--surface);
+}
+
+.welcome-dialog__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-size);
+  padding: var(--size-1) var(--size-2);
+  border-radius: var(--corner-small);
+  border: var(--border-width) solid var(--outline-variant);
+  text-decoration: none;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.welcome-dialog__btn--primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.welcome-dialog__btn--secondary {
+  background-color: var(--secondary);
+  color: var(--on-bg);
+}
+
+.welcome-dialog__btn--ghost {
+  background-color: transparent;
+  color: var(--on-bg-low);
+}

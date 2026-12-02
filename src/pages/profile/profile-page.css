@@ -1,0 +1,57 @@
+/* src/pages/profile/profile-page.css */
+.profile-page__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section-heading);
+  margin-block-start: var(--space-section-heading);
+}
+
+.profile-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-gap);
+  padding: var(--space-card);
+  background-color: var(--surface);
+  border: var(--border-width) solid var(--outline-variant);
+  border-radius: var(--corner-large);
+  box-shadow: var(--level-1);
+}
+
+.profile-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2);
+}
+
+.profile-panel__name {
+  font-size: var(--headline-small);
+  font-weight: var(--weight-bold);
+  color: var(--on-bg);
+}
+
+.profile-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1);
+}
+
+.profile-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--size-1);
+  padding-block: var(--size-05);
+}
+
+.profile-item__label {
+  color: var(--on-bg-low);
+  font-size: var(--body-small);
+}
+
+.profile-item__value {
+  color: var(--on-bg);
+  font-size: var(--body-small);
+  font-weight: var(--weight-medium);
+}
