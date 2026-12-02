@@ -1,0 +1,81 @@
+.catalog-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* room under the site header and above the footer */
+.section.catalog-page {
+  margin-block-start: var(--space-section);
+  padding-block-end: var(--space-section);
+}
+
+.catalog-page__title {
+  margin: 0 0 var(--size-3);
+  font-size: var(--display-medium);
+}
+
+.catalog-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2);
+  margin-block-end: var(--size-4);
+}
+
+.catalog-page__count {
+  color: var(--primary);
+  font-size: var(--body-small);
+}
+
+.catalog-page__results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--size-4); /* filter, grid and pagination breathe evenly */
+}
+
+/* follows the grid instead of sticking to the bottom edge */
+.catalog-page__results > .pagination {
+  margin-block-start: var(--size-2);
+}
+
+.catalog-page__status {
+  color: var(--on-bg-low);
+}
+
+.catalog-page__reset {
+  align-self: flex-start;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: var(--size-05);
+}
+
+/* the glows sit above the centered column (25% and 75%), not at the screen edges */
+body:has(.catalog-page) {
+  background-image:
+    radial-gradient(
+      ellipse calc(var(--size-8) * 9) calc(var(--size-8) * 6) at 30% 0%,
+      color-mix(in srgb, var(--primary) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse calc(var(--size-8) * 9) calc(var(--size-8) * 6) at 72% 4%,
+      color-mix(in srgb, var(--category-puzzle-fg) 18%, transparent),
+      transparent 70%
+    );
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 37.49em) {
+  .catalog-page__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--size-3);
+  }
+
+  .catalog-page__count {
+    order: 2;
+  }
+}
