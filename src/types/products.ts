@@ -17,3 +17,5 @@ export interface productsRecord {
   readonly status?: string;
   readonly url?: string;
 }
+
+export const PRODUCT_DB_NAME = 'product';

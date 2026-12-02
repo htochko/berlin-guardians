@@ -1,4 +1,5 @@
 // src/pages/profile/token-row.ts
+import { ensureGame, getCachedGame } from '../../services/games/games-cache';
 import { createRowList, type RowListItemBase } from '../../components/ui/row-list/row-list';
 import { openWelcomeDialog } from '../../components/ui/welcome-dialog/welcome-dialog';
 import type { CodesRecord } from '../../types/codes';
@@ -125,24 +126,32 @@ function createCodePager(
         event.preventDefault();
         const selectedCode = activeCodes[index];
 
-        openWelcomeDialog(
-          {
-            gameSlug: row.gameSlug,
-            gameTitle: row.title,
-            gameUrl: row.gameUrl ?? getRouteHref(Route.Home),
-            quantity: 1,
-            primaryToken: selectedCode.code,
-            chargedAmountLabel: `EUR ${((row.priceCents ?? 0) / 100).toFixed(2)}`,
-            remainingBalanceLabel: 'Session redeemed',
-          },
-          {
-            onOpenProfile: () => {
-              window.location.assign(getRouteHref(Route.Profile));
-            },
-          },
-        );
+        void (async () => {
+          const game =
+            getCachedGame(row.gameSlug) ?? (await ensureGame(row.gameSlug).catch(() => undefined));
 
-        void actions.onLaunchGame(selectedCode);
+          const priceCents = game?.priceCents ?? row.priceCents ?? 0;
+          const gameUrl = game?.url || row.gameUrl || getRouteHref(Route.Home);
+
+          openWelcomeDialog(
+            {
+              gameSlug: row.gameSlug,
+              gameTitle: game?.name || row.title,
+              gameUrl,
+              quantity: 1,
+              primaryToken: selectedCode.code,
+              chargedAmountLabel: `EUR ${(priceCents / 100).toFixed(2)}`,
+              remainingBalanceLabel: 'Session redeemed',
+            },
+            {
+              onOpenProfile: () => {
+                window.location.assign(getRouteHref(Route.Profile));
+              },
+            },
+          );
+
+          await actions.onLaunchGame(selectedCode);
+        })();
       },
     },
   });
